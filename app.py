@@ -274,7 +274,8 @@ def forbidden(_e):
 def not_found(_e):
     return render_template("message.html", title="Page not found", message="The page you requested could not be found."), 404
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     print("\\nMCSW is starting at http://127.0.0.1:5000\\n")
     app.run(host="0.0.0.0", port=5000, debug=False)
