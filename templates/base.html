@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MCSW{% endblock %} | Mughaliya Cyber Security Wing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/mcsw-emblem.svg') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='images/mcsw-emblem.svg') }}" alt="MCSW emblem">
+    <span><strong>MCSW</strong><small>Mughaliya Cyber Security Wing</small></span>
+  </a>
+  <form class="search" action="{{ url_for('index') }}" method="get"><input name="q" placeholder="Search MCSW..."><button aria-label="Search">⌕</button></form>
+  <nav class="top-actions">
+    <a href="{{ url_for('groups') }}">Communities</a>
+    {% if current_user %}<a href="{{ url_for('messages') }}">Messages</a><a href="{{ url_for('profile', username=current_user.username) }}">@{{ current_user.username }}</a><a class="outline-btn" href="{{ url_for('logout') }}">Log out</a>
+    {% else %}<a href="{{ url_for('login') }}">Log in</a><a class="gold-btn" href="{{ url_for('register') }}">Join MCSW</a>{% endif %}
+  </nav>
+</header>
+{% with notices = get_flashed_messages(with_categories=true) %}{% if notices %}<div class="flash-wrap">{% for category, msg in notices %}<div class="flash {{ category }}">{{ msg }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><span>© 2026 MCSW · Connect · Share · Learn · Grow</span><span>Secure Nation · Digital Safety · Innovation</span></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}<section class="page-wrap"><span class="eyebrow">CONTROL CENTRE</span><h1 class="page-title">MCSW Admin Dashboard</h1><div class="stats-grid">{% for label,value in [('Members',stats.users),('Posts',stats.posts),('Communities',stats.groups)] %}<div class="panel stat-card"><small>{{ label }}</small><strong>{{ value }}</strong></div>{% endfor %}</div><p class="page-intro">Prototype dashboard. Moderation tools and audit logs are planned for a later release.</p></section>{% endblock %}

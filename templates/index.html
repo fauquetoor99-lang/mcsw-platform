@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">A connected world starts here</p><h1>One world.<br><em>One community.</em></h1><p>Connect with people, discover ideas, explore technology and share what matters — in a safer digital space.</p>
+    <div class="hero-actions"><a class="gold-btn" href="{{ url_for('register') }}">Create your account</a><a class="outline-btn" href="#feed">Explore the community</a></div>
+  </div>
+  <div class="globe-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">🌐</div><span class="float-tag tag-a">WORLD NEWS</span><span class="float-tag tag-b">TECH & AI</span><span class="float-tag tag-c">COMMUNITY</span></div>
+</section>
+<div class="dashboard">
+  <aside class="left-rail panel">
+    <div class="rail-title">EXPLORE MCSW</div>
+    <a class="rail-link active" href="{{ url_for('index') }}">⌂ <span>Home feed</span></a>
+    {% if current_user %}<a class="rail-link" href="{{ url_for('profile', username=current_user.username) }}">◉ <span>My profile</span></a>{% endif %}
+    <a class="rail-link" href="{{ url_for('groups') }}">♧ <span>Communities</span></a><a class="rail-link" href="{{ url_for('messages') if current_user else url_for('login') }}">✉ <span>Messenger</span></a>
+    <div class="rail-title spaced">DISCOVER</div>
+    {% for item in ['World News','Technology & AI','Science','Education','Travel & Culture','Sports & Gaming','Health & Fitness','Arts & Entertainment','Business & Ideas','Environment'] %}<a class="rail-link" href="#feed">✦ <span>{{ item }}</span></a>{% endfor %}
+    <div class="mini-note"><b>Stay curious.</b><br><span>Learn, share and build a better-connected world.</span></div>
+  </aside>
+  <section class="main-column" id="feed">
+    <div class="stories">
+      <div class="story create-story"><div class="story-icon">＋</div><b>Create story</b></div>
+      {% for icon, label in [('🌍','World'),('🧠','Technology'),('✈️','Travel'),('⚽','Sports'),('🎨','Culture')] %}<div class="story"><div class="story-icon">{{ icon }}</div><b>{{ label }}</b></div>{% endfor %}
+    </div>
+    {% if current_user %}
+    <form class="composer panel" action="{{ url_for('create_post') }}" method="post">
+      <div class="composer-top"><div class="avatar">{{ current_user.username[:1]|upper }}</div><textarea name="body" required maxlength="3000" placeholder="What's happening in your world, {{ current_user.username }}?"></textarea></div>
+      <div class="composer-bottom"><select name="category"><option>Community</option><option>World News</option><option>Technology</option><option>Education</option><option>Travel</option><option>Sports</option><option>Arts & Culture</option></select><button class="gold-btn" type="submit">Publish post</button></div>
+    </form>
+    {% else %}
+    <div class="welcome-card panel"><div><span class="eyebrow">YOUR WORLD, YOUR VOICE</span><h2>Join the conversation.</h2><p>Create an account to publish posts, connect with communities and message other members.</p></div><a class="gold-btn" href="{{ url_for('register') }}">Join MCSW</a></div>
+    {% endif %}
+    <div class="feed-heading"><div><span class="eyebrow">COMMUNITY PULSE</span><h2>Latest from the world</h2></div><span class="live-pill">● LIVE FEED</span></div>
+    {% for post in posts %}
+    <article class="post panel">
+      <div class="post-head"><div class="avatar">{{ post.username[:1]|upper }}</div><div><b>{{ post.username }}</b><small>{{ post.category }} · {{ post.created_at[:16].replace('T',' ') }} UTC</small></div><span class="more">•••</span></div>
+      <p class="post-body">{{ post.body }}</p>
+      <div class="post-stats"><span>♥ {{ post.like_count }} reactions</span><span>{{ post.comment_count }} comments</span></div>
+      <div class="post-actions">
+        {% if current_user %}<form method="post" action="{{ url_for('like', post_id=post.id) }}"><button class="{{ 'liked' if post.liked else '' }}">♥ {{ 'Liked' if post.liked else 'Like' }}</button></form>
+        {% else %}<a href="{{ url_for('login') }}">♥ Like</a>{% endif %}
+        <a href="#comments-{{ post.id }}">▢ Comment</a><button type="button" class="share-btn" data-share="{{ post.body|e }}">↗ Share</button>
+      </div>
+      <div class="comments" id="comments-{{ post.id }}">
+        {% for c in [] %}{% endfor %}
+        {% if current_user %}<form class="comment-form" method="post" action="{{ url_for('comment', post_id=post.id) }}"><input name="body" placeholder="Write a comment..." required><button>Send</button></form>{% else %}<small><a href="{{ url_for('login') }}">Log in</a> to comment.</small>{% endif %}
+      </div>
+    </article>
+    {% else %}
+    <div class="empty panel"><div class="empty-icon">✧</div><h3>Your community feed starts here</h3><p>There are no posts yet. Sign in and publish the first update.</p></div>
+    {% endfor %}
+  </section>
+  <aside class="right-rail">
+    <div class="panel side-card"><div class="side-heading">✦ MCSW DISCOVER</div><div class="discover-grid">{% for icon, name in [('📰','News'),('🤖','AI & Tech'),('🎓','Learning'),('✈️','Travel'),('⚽','Sports'),('🎬','Video'),('🎮','Gaming'),('🛍️','Market') ] %}<a href="#feed"><span>{{ icon }}</span>{{ name }}</a>{% endfor %}</div></div>
+    <div class="panel side-card"><div class="side-heading">COMMUNITIES TO EXPLORE <a href="{{ url_for('groups') }}">See all</a></div>
+      {% for group in groups[:4] %}<div class="group-row"><div class="group-avatar">✧</div><div><b>{{ group.name }}</b><small>{{ group.description[:54] }}{% if group.description|length > 54 %}…{% endif %}</small></div></div>{% endfor %}
+    </div>
+    <div class="panel side-card world-card"><div class="side-heading">A WORLD OF POSSIBILITIES</div><div class="world-emoji">🌐</div><h3>Discover beyond your feed.</h3><p>Explore science, culture, ideas and stories from across the globe.</p></div>
+    <div class="side-card safety"><span>🛡️</span><div><b>Think before you share.</b><small>Protect your privacy. Verify information. Treat others with respect.</small></div></div>
+  </aside>
+</div>
+{% endblock %}

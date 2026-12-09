@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffe28a"/><stop offset="1" stop-color="#b87918"/></linearGradient></defs>
+<path d="M110 10l13 20 24-8 4 25 25 5-7 24 19 16-19 17 7 24-25 5-4 25-24-8-13 20-13-20-24 8-4-25-25-5 7-24-19-17 19-16-7-24 25-5 4-25 24 8z" fill="url(#g)"/>
+<path d="M110 35l54 19v51c0 37-23 59-54 76-31-17-54-39-54-76V54z" fill="#071a3c" stroke="#fff0b8" stroke-width="3"/>
+<circle cx="110" cy="83" r="24" fill="#f7d36e"/><circle cx="120" cy="75" r="22" fill="#071a3c"/><path d="M132 88l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#f7d36e"/>
+<text x="110" y="143" fill="#fff" font-family="Georgia,serif" font-size="35" font-weight="bold" text-anchor="middle">MCSW</text>
+<path d="M67 158h86" stroke="#e9bd52" stroke-width="3"/><text x="110" y="174" fill="#f4d889" font-family="Arial" font-size="9" text-anchor="middle">CONNECT • SHARE • GROW</text>
+</svg>
